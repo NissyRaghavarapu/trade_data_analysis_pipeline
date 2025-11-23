@@ -1,0 +1,28 @@
+SELECT
+  MODEL_NAME,
+  MODEL_NUMBER,
+  IEC AS Supplier_IEC,
+  COUNT(*) AS Tx_Count,
+  SUM(QUANTITY) AS Supplier_Total_Qty,
+  ROUND(AVG(UNIT_PRICE_INR), 2) AS Avg_Price_INR,
+  ROUND(STDEV(UNIT_PRICE_INR), 2) AS StdDev_Price_INR
+FROM cleaned_trade_data_final
+WHERE MODEL_NAME IS NOT NULL
+GROUP BY MODEL_NAME, MODEL_NUMBER, IEC
+ORDER BY MODEL_NAME, Avg_Price_INR DESC;
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+

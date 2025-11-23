@@ -1,0 +1,32 @@
+SELECT
+  PORT_CODE,
+  DATE,
+  IEC,
+  HS_CODE,
+  MODEL_NAME,
+  MODEL_NUMBER,
+  QUANTITY,
+  UNIT,
+  UNIT_PRICE_INR,
+  DUTY_PAID_INR,
+  GRAND_TOTAL,
+  ROUND(CASE WHEN QUANTITY = 0 THEN NULL ELSE GRAND_TOTAL / NULLIF(QUANTITY,0) END, 4) AS Landed_Cost_Per_Unit_INR
+FROM cleaned_trade_data_final;
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
